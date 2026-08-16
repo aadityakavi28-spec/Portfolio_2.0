@@ -1,0 +1,180 @@
+/* ================= BASE ================= */
+
+.hero {
+    min-height: calc(100svh - 80px);
+
+    width: 100%;
+    max-width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    gap: clamp(16px, 2.5vw, 30px);
+    padding: 40px clamp(20px, 5vw, 60px);
+
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* ---- intro text ---- */
+.hero h3 {
+    font-size: clamp(16px, 3vw, 28px);
+    font-weight: 400;
+    color: #cfcfcf;
+    margin: 0;
+}
+
+/* ---- name ---- */
+.hero h1 {
+    font-size: clamp(38px, 11vw, 110px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 0;
+    word-break: break-word;
+}
+
+.gradient-text {
+    background: linear-gradient(267deg, #DA7C25, #B923E1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---- underline ---- */
+.hero-line {
+    width: clamp(110px, 20vw, 200px);
+    height: clamp(3px, 0.4vw, 4px);
+    border-radius: 10px;
+    background: linear-gradient(267deg, #DA7C25, #B923E1);
+    flex-shrink: 0;
+}
+
+/* ---- description ---- */
+.hero p {
+    font-size: clamp(13px, 2vw, 22px);
+    line-height: 1.6;
+    color: #bdbdbd;
+
+    max-width: 700px;
+    width: 100%;
+
+    white-space: normal;
+    margin: 0;
+}
+
+/* ---- buttons wrapper ---- */
+.hero-action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(12px, 2vw, 30px);
+    margin-top: clamp(6px, 1.5vw, 20px);
+
+    width: 100%;
+}
+
+/* ---- shared button styles ---- */
+.hero-resume,
+.hero-connect {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(12px, 1.4vw, 16px) clamp(24px, 3.5vw, 40px);
+    font-size: clamp(14px, 1.4vw, 18px);
+
+    border-radius: 30px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* ---- resume ---- */
+.hero-resume {
+    border: none;
+    background: linear-gradient(267deg, #DA7C25, #B923E1);
+    color: #ffffff;
+}
+
+.hero-resume:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(185, 35, 225, 0.3);
+}
+
+/* ---- connect ---- */
+.hero-connect {
+    border: 2px solid #DA7C25;
+    background: transparent;
+    color: #DA7C25;
+}
+
+.hero-connect:hover {
+    background: #DA7C25;
+    color: #000000;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 560px) {
+
+    .hero {
+        min-height: auto;
+        padding: 110px 20px 60px;  /* 🔥 more top space (navbar fix) */
+
+        justify-content: flex-start;
+        align-items: center;
+        text-align: center;
+
+        gap: 18px;
+    }
+
+    /* intro */
+    .hero h3 {
+        font-size: 16px;
+    }
+
+    /* name */
+    .hero h1 {
+        font-size: 42px;   /* 🔥 controlled size */
+        line-height: 1.2;
+    }
+
+    /* description */
+    .hero p {
+        max-width: 320px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* underline */
+    .hero-line {
+        width: 120px;
+        height: 3px;
+    }
+
+    /* buttons */
+    .hero-action {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .hero-resume,
+    .hero-connect {
+        width: 100%;
+        max-width: 260px;
+
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}

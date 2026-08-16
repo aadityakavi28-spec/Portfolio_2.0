@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+
+    background:
+        /* Right-side soft haze */
+        radial-gradient(
+            circle at 84% 22%,
+            rgba(205, 231, 228, 0.09) 0%,
+            rgba(205, 231, 228, 0.04) 25%,
+            rgba(205, 231, 228, 0.015) 45%,
+            transparent 60%
+        ),
+
+        /* Left-side soft haze */
+        radial-gradient(
+            circle at 12% 65%,
+            rgba(205, 231, 228, 0.075) 0%,
+            rgba(205, 231, 228, 0.035) 25%,
+            rgba(205, 231, 228, 0.012) 45%,
+            transparent 60%
+        ),
+
+        /* Very subtle upper-center haze */
+        radial-gradient(
+            circle at 50% 5%,
+            rgba(255, 255, 255, 0.025) 0%,
+            transparent 40%
+        ),
+
+        #161513;
+
+    background-attachment: fixed;
+
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+.navbar,
+.hero {
+    position: relative;
+    z-index: 2;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #161513;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        #b415ff,
+        #df8908
+    );
+}
+
+img {
+    height: auto;
+    display: block;
+}
+
+* {
+    min-width: 0;
+}

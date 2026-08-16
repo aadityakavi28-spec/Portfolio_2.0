@@ -1,0 +1,198 @@
+/* ================= PROJECTS / SERVICES ================= */
+
+.project {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    padding: 80px 170px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.project-title {
+    position: relative;
+    text-align: center;
+}
+
+.project-title h1 {
+    padding: 0 30px;
+    font-size: 80px;
+    font-weight: 600;
+}
+
+.project-title img {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+    max-width: 100%;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 80px;
+    width: 100%;
+}
+
+.project-format {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.project-format:hover {
+    transform: translateY(-10px);
+    border: 1px solid #DA7C25;
+}
+
+.project-format h3 {
+    font-size: 20px;
+    font-weight: 400;
+    color: #cfcfcf;
+    margin: 0;
+}
+
+.project-format h2 {
+    font-size: 28px;
+    font-weight: 600;
+    background: linear-gradient(267deg, #DA7C25 50%, #B923E1 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.project-format p {
+    color: #bdbdbd;
+    font-size: 16px;
+    line-height: 28px;
+    margin: 0;
+}
+
+.project-readmore {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    color: #cfcfcf;
+    transition: 0.3s;
+}
+
+.project-readmore img {
+    width: 20px;
+    transition: 0.3s;
+}
+
+.project-readmore:hover {
+    gap: 15px;
+    color: #DA7C25;
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+
+    .project {
+        padding: 70px 50px;
+        gap: 60px;
+    }
+
+    .project-title h1 {
+        font-size: 60px;
+    }
+
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .project-format {
+        padding: 30px;
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+    .project {
+        padding: 50px 20px;
+        gap: 40px;
+    }
+
+    .project-title h1 {
+        font-size: 42px;
+        padding: 0 15px;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 40px;
+    }
+
+    .project-format {
+        padding: 25px;
+        gap: 14px;
+    }
+
+    .project-format h3 {
+        font-size: 18px;
+    }
+
+    .project-format h2 {
+        font-size: 24px;
+    }
+
+    .project-format p {
+        font-size: 14.5px;
+        line-height: 24px;
+    }
+
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+
+    .project {
+        padding: 40px 15px;
+    }
+
+    .project-title h1 {
+        font-size: 36px;
+    }
+
+    .project-format {
+        padding: 20px;
+    }
+
+    .project-format h2 {
+        font-size: 22px;
+    }
+
+    .project-format p {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+}

@@ -1,0 +1,184 @@
+/* ================= TECH STACK ================= */
+
+.tech-stack {
+    width: 100%;
+    min-height: 750px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 90px 20px;
+    box-sizing: border-box;
+    background: transparent;
+    overflow: hidden;
+}
+
+
+/* ================= TITLE ================= */
+
+.tech-stack-title {
+    position: relative;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tech-stack-title h2 {
+    position: relative;
+    margin: 0;
+    padding: 0 30px;
+    font-size: 70px;
+    font-weight: 700;
+    color: white;
+    z-index: 1;
+}
+
+.tech-stack-title img {
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 180px;
+    z-index: 0;
+    max-width: 100%;
+}
+
+
+/* ================= 3D CANVAS ================= */
+
+.tech-stack-canvas {
+    width: 900px;
+    height: 650px;
+    position: relative;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ================= TECH LOGO ================= */
+
+.tech-logo {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    font-size: 52px;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.3s ease;
+}
+
+
+/* ================= LOGO NAME ================= */
+
+.tech-logo span {
+    position: absolute;
+    top: 62px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    white-space: nowrap;
+    color: currentColor;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: 0.25s ease;
+    pointer-events: none; /* Prevents text from blocking hover triggers */
+}
+
+
+/* ================= HOVER ================= */
+
+.tech-logo:hover {
+    transform: scale(1.15);
+}
+
+.tech-logo:hover span {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+
+    .tech-stack {
+        min-height: 650px;
+        padding: 70px 20px;
+    }
+
+    .tech-stack-title h2 {
+        font-size: 50px;
+    }
+
+    .tech-stack-canvas {
+        width: 700px;
+        height: 500px;
+    }
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+    .tech-stack {
+        padding: 60px 15px;
+        min-height: auto;
+    }
+
+    .tech-stack-title h2 {
+        font-size: 38px;
+        padding: 0 10px;
+    }
+
+    .tech-stack-title img {
+        width: 120px;
+        bottom: -3px;
+    }
+
+    .tech-stack-canvas {
+        width: 100%;
+        height: 400px;
+    }
+
+    .tech-logo {
+        font-size: 36px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .tech-logo span {
+        font-size: 10px;
+        top: 45px;
+    }
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+
+    .tech-stack {
+        padding: 45px 10px;
+    }
+
+    .tech-stack-title h2 {
+        font-size: 32px;
+    }
+
+    .tech-stack-title img {
+        width: 100px;
+    }
+
+    .tech-stack-canvas {
+        height: 360px; /* Reduced to fit smaller viewports neatly */
+    }
+
+    .tech-logo {
+        width: 45px;
+        height: 45px;
+        font-size: 32px;
+    }
+}

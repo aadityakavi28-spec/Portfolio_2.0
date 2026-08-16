@@ -1,0 +1,321 @@
+/* ================= NAVBAR ================= */
+
+.navbar {
+    position: relative;
+    top: 0;
+    background: transparent;   /* 🔥 IMPORTANT */
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: clamp(14px, 2vw, 20px) clamp(20px, 9vw, 170px);
+
+    width: 100%;
+    box-sizing: border-box;
+
+    z-index: 100;
+}
+
+/* blur on a pseudo-element so it does NOT
+   break position:fixed on child elements */
+.navbar::before {
+    display: none;   /* 🔥 remove fake background */
+}
+
+
+
+
+
+/* ================= LOGO ================= */
+
+.nav-logo img {
+    width: clamp(70px, 7vw, 90px);
+    height: auto;
+    display: block;
+}
+
+/* ================= DESKTOP MENU ================= */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+
+    gap: clamp(28px, 4.5vw, 60px);
+    margin: 0;
+    padding: 0;
+
+    font-size: clamp(15px, 1.6vw, 17px);
+}
+
+.nav-menu li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #d8d8d8;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.nav-menu a p {
+    margin: 0;
+}
+
+.nav-menu a.active-link {
+    color: #ffffff;
+}
+
+.nav-menu li img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+}
+
+/* ================= CTA ================= */
+
+.nav-connect {
+    padding: 12px 25px;
+    border-radius: 50px;
+
+    background: linear-gradient(267deg, #DA7C25 0.36%, #B923E1 102.06%);
+
+    color: white;
+    text-decoration: none;
+
+    font-size: clamp(14px, 1.5vw, 17px);
+    font-weight: 500;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+/* drawer-only CTA */
+.nav-drawer-connect {
+    display: none;
+}
+
+/* ================= MOBILE BUTTONS ================= */
+
+.nav-mob-open,
+.nav-mob-close {
+    display: none;
+
+    border: none;
+    background: transparent;
+    padding: 6px;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-mob-open img,
+.nav-mob-close img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ================= OVERLAY ================= */
+
+.nav-overlay {
+    display: none;
+}
+
+/* ================= HOVER (desktop) ================= */
+
+@media (hover: hover) {
+
+    .nav-menu a:hover {
+        color: #ffffff;
+    }
+
+    .nav-connect:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(180, 35, 225, 0.28);
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+
+    .nav-connect {
+        display: none;
+    }
+
+    /* hamburger */
+    .nav-mob-open {
+        display: block;
+        width: 30px;
+    }
+
+    /* overlay */
+    .nav-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+
+        z-index: 998;
+    }
+
+    .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* ---- DRAWER ---- */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+
+        width: min(78%, 320px);
+        height: 100svh;
+
+        /* matches site theme */
+        background: linear-gradient(
+            170deg,
+            #1d1c1a 0%,
+            #161513 55%,
+            #120f16 100%
+        );
+
+        border-left: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow: -14px 0 40px rgba(0, 0, 0, 0.5);
+
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+
+        padding: 90px 28px 40px;
+        gap: 6px;
+
+        overflow-y: auto;
+
+        transform: translateX(100%);
+        transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    /* gradient accent strip */
+    .nav-menu::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+
+        background: linear-gradient(90deg, #DA7C25, #B923E1);
+    }
+
+    /* ---- drawer items ---- */
+    .nav-menu li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-menu a {
+        align-items: flex-start;
+        width: 100%;
+
+        padding: 16px 4px;
+        font-size: 19px;
+        color: #b9b9b9;
+    }
+
+    .nav-menu a.active-link {
+        color: #ffffff;
+    }
+
+    .nav-menu a.active-link p {
+        background: linear-gradient(267deg, #DA7C25, #B923E1);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 600;
+    }
+
+    .nav-menu li img {
+        margin: 0;
+        max-width: 90px;
+    }
+
+    /* ---- close button ---- */
+    .nav-mob-close {
+        display: block;
+
+        position: absolute;
+        top: 26px;
+        right: 24px;
+
+        width: 26px;
+    }
+
+    /* ---- CTA inside drawer ---- */
+    .nav-drawer-connect {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        margin-top: 30px;
+        padding: 14px 20px;
+
+        border-radius: 50px;
+        background: linear-gradient(267deg, #DA7C25, #B923E1);
+
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+
+        box-shadow: 0 8px 24px rgba(185, 35, 225, 0.25);
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 380px) {
+
+    .nav-menu {
+        width: 82%;
+        padding: 80px 22px 34px;
+    }
+
+    .nav-menu a {
+        font-size: 17px;
+        padding: 14px 4px;
+    }
+}
